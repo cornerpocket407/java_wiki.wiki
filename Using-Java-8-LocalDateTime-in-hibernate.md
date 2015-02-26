@@ -1,3 +1,7 @@
+References:
+http://blog.progs.be/550/java-time-hibernate
+
+
 **1) Create a LocalDateTimeUserType class:**
 ```java
 import java.io.Serializable;
