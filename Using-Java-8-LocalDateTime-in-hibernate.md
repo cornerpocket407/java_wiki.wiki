@@ -1,4 +1,4 @@
-1) Create a LocalDateTimeUserType class:
+**1) Create a LocalDateTimeUserType class:**
 ```java
 import java.io.Serializable;
 import java.sql.PreparedStatement;
@@ -115,7 +115,7 @@ public class LocalDateTimeUserType implements EnhancedUserType, Serializable {
 }
 ```
 
-2) Create a package-info.java file:
+**2) Create a package-info.java file:**
 @TypeDef(name = "localDateTimeType",
 		defaultForType = LocalDateTime.class,
 		typeClass = LocalDateTimeUserType.class)
@@ -126,3 +126,10 @@ import java.time.LocalDateTime;
 import org.hibernate.annotations.TypeDef;
 
 import com.mypackage.LocalDateTimeUserType;
+
+**3) In your hibernate entity class, use the following annotation:```
+```java
+	@Type(type="com.mypackage.LocalDateTimeUserType")
+	@Column(nullable = false)
+	private LocalDateTime createdOn;
+```
