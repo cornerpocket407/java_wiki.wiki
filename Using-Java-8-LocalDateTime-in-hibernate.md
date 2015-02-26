@@ -129,7 +129,7 @@ import org.hibernate.annotations.TypeDef;
 import com.mypackage.LocalDateTimeUserType;
 ```
 
-**3) In your hibernate entity class, use the following annotation:```
+**3) In your hibernate entity class, use the following annotation:**
 ```java
 	@Type(type="com.mypackage.LocalDateTimeUserType")
 	@Column(nullable = false)
