@@ -116,6 +116,7 @@ public class LocalDateTimeUserType implements EnhancedUserType, Serializable {
 ```
 
 **2) Create a package-info.java file:**
+```java
 @TypeDef(name = "localDateTimeType",
 		defaultForType = LocalDateTime.class,
 		typeClass = LocalDateTimeUserType.class)
@@ -126,6 +127,7 @@ import java.time.LocalDateTime;
 import org.hibernate.annotations.TypeDef;
 
 import com.mypackage.LocalDateTimeUserType;
+```
 
 **3) In your hibernate entity class, use the following annotation:```
 ```java
