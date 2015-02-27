@@ -1,5 +1,6 @@
 ### References
 http://stackoverflow.com/questions/8931342/what-does-relationship-owner-means-in-bidirectional-relationship
+http://docs.jboss.org/hibernate/orm/4.3/manual/en-US/html/ch07.html
 
 ### Implementation One: The owner side is Choice
 
