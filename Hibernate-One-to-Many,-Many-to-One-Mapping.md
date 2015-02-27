@@ -1,7 +1,7 @@
 ### References
 http://stackoverflow.com/questions/8931342/what-does-relationship-owner-means-in-bidirectional-relationship
 
-Implementation One: The owner side is Choice
+### Implementation One: The owner side is Choice
 
 Question.java
 ```java
@@ -15,7 +15,7 @@ Choice.java
 @JoinColumn (name="QUESTION_ID")
 private Question question;
 ```
-Implementation Two: The owner side is Question
+### Implementation Two: The owner side is Question
 
 Question.java
 ```
