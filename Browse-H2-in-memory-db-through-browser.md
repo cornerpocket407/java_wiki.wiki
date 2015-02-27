@@ -22,7 +22,7 @@ public class Config {
 }
 ```
 
-### Using SquirrelSQL
+### Using SquirrelSQL using the TCP port 9092
 ![](http://i.imgur.com/T5gdvm1.png)
 
 ![](http://i.imgur.com/cGaGavl.png)
