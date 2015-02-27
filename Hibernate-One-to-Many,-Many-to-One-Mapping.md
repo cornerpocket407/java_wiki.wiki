@@ -41,6 +41,7 @@ public class Soldier {
 }
 ```
 
+**The following demonstrates the difference of setting the owner on either side:**
 ```java
 Troop t = new Troop();
 t.getSoldiers().add(soldier);
