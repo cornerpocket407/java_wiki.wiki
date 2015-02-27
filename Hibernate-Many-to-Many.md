@@ -1,6 +1,7 @@
-References:
+### References: 
+http://stackoverflow.com/questions/14111607/manytomanymappedby-foo
 
-**Question**
+###Question
 Foo has:
 ```
 @ManyToMany(mappedBy = "foos")
@@ -14,7 +15,7 @@ private Set<Foo> foos
 ```
 What difference does the location of ```mappedBy``` attribute make to a bi-directional relationship , other than whether table is called foo_bar, or bar_foo; and without the ```mappedBy``` attribute I get two join tables, both foo_bar and bar_foo?
 
-**Answer**
+### Answer
 If the association is bidirectional, one side has to be the owner and one side has to be the inverse end (ie. it will be ignored when updating the relationship values in the association table):
 So, the side which has the ```mappedBy``` attribute is the inverse side. The side which doesn't have the ```mappedBy``` attribute is the owner.
 
