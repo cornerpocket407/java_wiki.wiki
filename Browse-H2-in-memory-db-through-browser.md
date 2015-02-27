@@ -3,7 +3,7 @@ public class TestContextInitializer implements ApplicationContextInitializer<Con
 	@Override
 	public void initialize(ConfigurableApplicationContext applicationContext) {
 		EnvironmentTestUtils.addEnvironment(applicationContext,
-				"spring.datasource.url:jdbc:h2:mem:test",
+				"spring.datasource.url:jdbc:h2:mem:testdb",
 				"spring.datasource.driverClassName:org.h2.Driver");
 	}
 }
@@ -23,6 +23,7 @@ public class Config {
 ```
 
 ### Using SquirrelSQL using the TCP port 9092
+For URL: enter: jdbc:h2:tcp://localhost:9092/mem:testdb
 ![](http://i.imgur.com/T5gdvm1.png)
 
 ![](http://i.imgur.com/cGaGavl.png)
