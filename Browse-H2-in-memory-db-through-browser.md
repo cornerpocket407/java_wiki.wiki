@@ -17,10 +17,15 @@ public class Config {
 
 	@Bean
 	public Server h2Server() throws SQLException {
-		return Server.createTcpServer("-tcp", "-tcpAllowOthers", "-tcpPort", "9092");
+		return Server.createTcpServer("-tcp", "-tcpAllowOthers", "-tcpPort", "9092").start();
 	}
 }
 ```
 
-Then just go to localhost:8082 in the browser like so:
+### Using SquirrelSQL
+![](http://i.imgur.com/T5gdvm1.png)
+
+![](http://i.imgur.com/cGaGavl.png)
+
+### Or in browser localhost:8082 in the browser like so:
 ![](http://i.imgur.com/bDQEWX0.png)
