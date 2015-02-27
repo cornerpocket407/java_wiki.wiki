@@ -22,6 +22,8 @@ public class Soldier {
 }           
 ```
 
+**Example 7.22. Bidirectional association with one to many side as owner**
+
 ```java
 @Entity
 public class Troop {
@@ -31,7 +33,6 @@ public class Troop {
     ...
 }
 
-**Example 7.22. Bidirectional association with one to many side as owner**
 @Entity
 public class Soldier {
     @ManyToOne
