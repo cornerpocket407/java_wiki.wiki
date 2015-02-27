@@ -1,66 +1,34 @@
 ### References
-http://docs.jboss.org/hibernate/orm/4.3/manual/en-US/html/ch07.html
-http://stackoverflow.com/questions/10499871/what-does-a-relationship-owner-mean-in-hibernate
+http://stackoverflow.com/questions/8931342/what-does-relationship-owner-means-in-bidirectional-relationship
 
-In Hibernate, the owner is the entity which sets the foreign key in the database on flushing. (See below)
+Implementation One: The owner side is Choice
 
-**Example 7.21. Bidirectional one to many with many to one side as association owner**
+Question.java
 ```java
-@Entity
-public class Troop {
-    @OneToMany(mappedBy="troop")
-    public Set<Soldier> getSoldiers() {
-    ...
-}
-
-@Entity
-public class Soldier {
-    @ManyToOne
-    @JoinColumn(name="troop_fk")
-    public Troop getTroop() {
-    ...
-}           
+@OneToMany (mappedBy="question")
+private Set choices = new HashSet();
 ```
 
-**Example 7.22. Bidirectional association with one to many side as owner**
-
-```java
-@Entity
-public class Troop {
-    @OneToMany
-    @JoinColumn(name="troop_fk") //we need to duplicate the physical information
-    public Set<Soldier> getSoldiers() {
-    ...
-}
-
-@Entity
-public class Soldier {
-    @ManyToOne
-    @JoinColumn(name="troop_fk", insertable=false, updatable=false)
-    public Troop getTroop() {
-    ...
-}
+Choice.java
 ```
+@ManyToOne
+@JoinColumn (name="QUESTION_ID")
+private Question question;
+```
+Implementation Two: The owner side is Question
 
-**The following demonstrates the difference of setting the owner on either side:**
-```java
-Troop t = new Troop();
-t.getSoldiers().add(soldier);
-session.SaveOrUpdate(t);
-session.Flush();
+Question.java
+```
+@OneToMany
+@JoinColumn (name = "QUESTION_ID")
+private Set choices = new HashSet();
+```
+Choice.java
+```
+@ManyToOne
+@JoinColumn (name="QUESTION_ID", updatable = false, insertable = false)
+private Question question;
 ```
 
-without cascading:
-```throws references transient instances```
 
-with cascading and owner = troop
-```
-INSERT INTO troops (id, ...) VALUES (1, ...)
-INSERT INTO soldiers (..., troop_fk) VALUES (..., NULL)
-UPDATE soldiers SET troop_fk=1    <- troop sets its key
-```
-with cascading and owner = soldier
-```
-INSERT INTO troops (id, ...) VALUES (1, ...)
-INSERT INTO soldiers (..., troop_fk) VALUES (..., 1) <- soldier saves the reference
-```
+Your first example is normal and correct bidirectional one-to-many/many-to-one mapping. Setting Question to Choice-attribute ("owning side") is enough to have relationship persisted. Entity graph in memory will be messed until other side of the relationship is read from database again. From the database point-of-view owner is the entity that is persisted to table that have foreign key column (same for bidirectional one-to-one).
